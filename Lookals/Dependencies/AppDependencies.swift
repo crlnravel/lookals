@@ -75,11 +75,7 @@ extension AppDependencies {
     }
 
     private static var configuredProfileService: any ProfileServicing {
-        #if LOOKALS_CLOUDKIT
-        CloudProfileService.shared
-        #else
         LocalProfileService.shared
-        #endif
     }
 
     // MARK: - Model Container

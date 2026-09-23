@@ -113,8 +113,8 @@ struct SignInView: View {
             }
         }
         .environmentObject(onboardingData)
-        .onChange(of: isSignedIn) { newValue in
-            if newValue == true {
+        .onChange(of: isSignedIn) {
+            if isSignedIn {
                 dismiss()
             }
         }

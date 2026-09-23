@@ -22,12 +22,7 @@ actor CloudProfileService: ProfileServicing {
     private let database: CKDatabase
 
     init(
-        // Was CKContainer.default() — that resolves based on bundle ID and
-        // silently pointed at the wrong (or an unconfigured) container,
-        // which is why every load/save was failing quietly and `user`
-        // never left its User.ravel default. Pin it to the actual
-        // container explicitly, same one the old CloudKitManager used.
-        container: CKContainer = CKContainer(identifier: "iCloud.com.gisel.Lookals"),
+        container: CKContainer = .default(),
         databaseScope: CKDatabase.Scope = .private
     ) {
         self.database = container.database(with: databaseScope)

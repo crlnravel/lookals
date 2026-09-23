@@ -17,7 +17,7 @@ class CloudKitManager: ObservableObject {
     static let shared = CloudKitManager()
     
     // Akses ke Private Database
-    private let database = CKContainer(identifier: "iCloud.com.gisel.Lookals").privateCloudDatabase
+    private let database = CKContainer.default().privateCloudDatabase
     
     // State untuk menampung data yang di-fetch (diambil) dari iCloud
     @Published var fetchedName: String = ""

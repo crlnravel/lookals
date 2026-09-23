@@ -28,7 +28,7 @@ struct HomepageView: View {
             bsdTourDependencies: .mock(isStoredInMemoryOnly: false),
             memoryPhotoService: Self.defaultMemoryPhotoService,
             profileService: Self.defaultProfileService,
-            cloudProfileService: CloudProfileService.shared
+            cloudProfileService: Self.defaultCloudProfileService
         )
     }
 
@@ -38,7 +38,7 @@ struct HomepageView: View {
             bsdTourDependencies: dependencies,
             memoryPhotoService: dependencies.memoryPhotoService,
             profileService: dependencies.profileService,
-            cloudProfileService: CloudProfileService.shared
+            cloudProfileService: Self.defaultCloudProfileService
         )
     }
 
@@ -48,7 +48,7 @@ struct HomepageView: View {
             bsdTourDependencies: .mock(isStoredInMemoryOnly: false),
             memoryPhotoService: memoryPhotoService,
             profileService: Self.defaultProfileService,
-            cloudProfileService: CloudProfileService.shared
+            cloudProfileService: Self.defaultCloudProfileService
         )
     }
 
@@ -57,7 +57,7 @@ struct HomepageView: View {
         bsdTourDependencies: AppDependencies,
         memoryPhotoService: any MemoryPhotoServicing,
         profileService: any ProfileServicing,
-        cloudProfileService: any ProfileServicing
+        cloudProfileService: (any ProfileServicing)?
     ) {
         self.bsdTourDependencies = bsdTourDependencies
         _profileViewModel = StateObject(
@@ -244,10 +244,14 @@ struct HomepageView: View {
     }
 
     private static var defaultProfileService: any ProfileServicing {
+        LocalProfileService.shared
+    }
+
+    private static var defaultCloudProfileService: (any ProfileServicing)? {
         #if LOOKALS_CLOUDKIT
         CloudProfileService.shared
         #else
-        LocalProfileService.shared
+        nil
         #endif
     }
 
